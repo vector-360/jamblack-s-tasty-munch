@@ -44,7 +44,7 @@ export default function Footer() {
             
             {/* Tiktok */}
             <a
-              href="#"
+              href="https://www.tiktok.com/@jamblackkitchen0?_r=1&_d=ea5b09a05i3jml&sec_uid=MS4wLjABAAAAQ_IE65T0GgepmJsUaxk9dbZzFju_PQ5hqWb9wqOunkgJhX7VGtLWzaPYIdNKFvBr&share_author_id=7476250415123055671&sharer_language=en&source=h5_m&u_code=dg3573dm5d2629&timestamp=1772380002&user_id=6906185148473164805&sec_user_id=MS4wLjABAAAAc7S2DGVi5vPwe1GdGhVLu3-b8EdqKIntvGlbgoG0SIYehgTclkuNQA78NllbNbtn&item_author_type=2&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7577462382882064129&share_link_id=82787cf7-4b37-49e7-9e1a-a237f2fa9bbe&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b6880%2Cb5836&social_share_type=5&enable_checksum=1"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white text-black p-3 rounded-full hover:bg-gold hover:text-black transition duration-300"
