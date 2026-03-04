@@ -28,7 +28,7 @@ export default function Home() {
           </h1>
 
           <p className="text-lg md:text-xl text-gray-200">
-           Kitchen • Pastries • Ice Cream • Catering
+           Restaurant • Pastisseries • Ice Cream • Catering
           </p>
         </div>
 
