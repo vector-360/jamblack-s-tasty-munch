@@ -5,34 +5,34 @@ export default function Home() {
     <div className="bg-white">
 
       {/* HERO SECTION */}
-      <section className="relative min-h-[80vh] flex items-center justify-center text-center px-6 overflow-hidden">
+      <section className="relative min-h-[85vh] flex items-center justify-center text-center px-6 overflow-hidden">
 
         {/* Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
-         style={{
-         backgroundImage:"url('./10.jpg.jpeg')",
+          style={{
+            backgroundImage: "url('/10.jpg.jpeg')",
           }}
         ></div>
 
-        {/* Dark Overlay */}
+        {/* Dark Luxury Overlay */}
         <div className="absolute inset-0 bg-black/70"></div>
 
-        {/* Gold Gradient Fade (very subtle luxury touch) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
+        {/* Soft Gradient Fade */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/90"></div>
 
         {/* Content */}
         <div className="relative z-10 max-w-4xl">
           <h1 className="text-4xl md:text-6xl font-bold text-gold mb-6 leading-tight">
-             Premium Taste. Quality Service.
+            Premium Taste. Quality Service.
           </h1>
 
           <p className="text-lg md:text-xl text-gray-200">
-           Restaurant • Pastisseries • Ice Cream • Catering
+            Restaurant • Pastisseries • Ice Cream • Catering
           </p>
         </div>
 
-</section>
+      </section>
 
       {/* MENU PREVIEW SECTION */}
       <section className="py-20 px-6 md:px-12 bg-white">
@@ -52,7 +52,7 @@ export default function Home() {
           {/* Card 1 */}
           <div className="bg-black rounded-2xl overflow-hidden shadow-xl border border-gold/30 hover:scale-105 transition duration-300">
             <img
-              src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"
+              src="/jollof.jpg"
               alt="Jollof Rice"
               className="w-full h-56 object-cover"
             />
@@ -69,7 +69,7 @@ export default function Home() {
           {/* Card 2 */}
           <div className="bg-black rounded-2xl overflow-hidden shadow-xl border border-gold/30 hover:scale-105 transition duration-300">
             <img
-              src="https://images.unsplash.com/photo-1625944525903-bfa4a2d5a4a0"
+              src="/smallchops.jpg"
               alt="Small Chops"
               className="w-full h-56 object-cover"
             />
@@ -86,7 +86,7 @@ export default function Home() {
           {/* Card 3 */}
           <div className="bg-black rounded-2xl overflow-hidden shadow-xl border border-gold/30 hover:scale-105 transition duration-300">
             <img
-              src="https://images.unsplash.com/photo-1589712235279-978b15bb0f74"
+              src="/icecream.jpg"
               alt="Ice Cream"
               className="w-full h-56 object-cover"
             />
@@ -102,7 +102,7 @@ export default function Home() {
 
         </div>
 
-        {/* Explore Button moved here */}
+        {/* Explore Button */}
         <div className="text-center mt-16">
           <Link
             to="/menu"
