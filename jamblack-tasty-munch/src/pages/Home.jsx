@@ -11,7 +11,7 @@ export default function Home() {
         <div
           className="absolute inset-0 bg-cover bg-center"
          style={{
-         backgroundImage:"url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092')",
+         backgroundImage:"url('./10.jpg.jpeg')",
           }}
         ></div>
 
