@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
 import { db } from "../firebase/firebase";
-import {
-  doc,
-  getDoc,
-  updateDoc,
-} from "firebase/firestore";
+import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { useParams, useNavigate } from "react-router-dom";
 
 export default function EditDish() {
@@ -13,12 +9,32 @@ export default function EditDish() {
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
+  const [category, setCategory] = useState("");
+  const [subCategory, setSubCategory] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [newImage, setNewImage] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const CLOUD_NAME = "dq4f6k9jr";
   const UPLOAD_PRESET = "Jamblack-menu";
+
+  const categories = {
+    "Jamblack Kitchen": [
+      "Jamblack's Small plate",
+      "Jamblack's Big Plate",
+      "Swallow on Point",
+      "Protein",
+      "Drinks & Sides",
+    ],
+    "Imole Patisserie": [
+      "Snack Section",
+      "Ice Cream Section",
+      "Fresh Fruit Drinks",
+      "Yogurts & Parfait",
+      "Cake Section",
+      "Catering & Special Services",
+    ],
+  };
 
   useEffect(() => {
     const fetchDish = async () => {
@@ -27,8 +43,11 @@ export default function EditDish() {
 
       if (docSnap.exists()) {
         const data = docSnap.data();
+
         setName(data.name);
         setPrice(data.price);
+        setCategory(data.category);
+        setSubCategory(data.subCategory);
         setImageUrl(data.imageUrl);
       }
     };
@@ -44,7 +63,7 @@ export default function EditDish() {
 
       let updatedImageUrl = imageUrl;
 
-      // If new image selected → upload to Cloudinary
+      // Upload new image if selected
       if (newImage) {
         const formData = new FormData();
         formData.append("file", newImage);
@@ -65,9 +84,12 @@ export default function EditDish() {
       await updateDoc(doc(db, "menu", id), {
         name,
         price: Number(price),
+        category,
+        subCategory,
         imageUrl: updatedImageUrl,
       });
 
+      alert("Dish updated successfully");
       navigate("/dashboard");
 
     } catch (error) {
@@ -111,7 +133,44 @@ export default function EditDish() {
             />
           </div>
 
-          {/* Current Image Preview */}
+          {/* Category */}
+          <div>
+            <label className="block mb-2 font-medium">Category</label>
+            <select
+              value={category}
+              onChange={(e) => {
+                setCategory(e.target.value);
+                setSubCategory("");
+              }}
+              required
+              className="w-full border rounded-lg px-4 py-2"
+            >
+              <option value="">Select Category</option>
+              {Object.keys(categories).map((cat) => (
+                <option key={cat}>{cat}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* Sub Category */}
+          {category && (
+            <div>
+              <label className="block mb-2 font-medium">Sub Category</label>
+              <select
+                value={subCategory}
+                onChange={(e) => setSubCategory(e.target.value)}
+                required
+                className="w-full border rounded-lg px-4 py-2"
+              >
+                <option value="">Select Sub Category</option>
+                {categories[category].map((sub) => (
+                  <option key={sub}>{sub}</option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {/* Current Image */}
           {imageUrl && (
             <div>
               <label className="block mb-2 font-medium">
@@ -125,7 +184,7 @@ export default function EditDish() {
             </div>
           )}
 
-          {/* New Image Upload */}
+          {/* Change Image */}
           <div>
             <label className="block mb-2 font-medium">
               Change Image (Optional)
@@ -134,7 +193,6 @@ export default function EditDish() {
               type="file"
               accept="image/*"
               onChange={(e) => setNewImage(e.target.files[0])}
-              className="w-full"
             />
           </div>
 

@@ -16,9 +16,11 @@ export default function AddDish() {
 
   const categories = {
     "Jamblack Kitchen": [
-      "Kitchen Section",
+      "Jamblack's Small plate",
+      "Jamblack's Big Plate",
       "Swallow on Point",
       "Protein",
+      "Drinks & Sides",
     ],
     "Imole Patisserie": [
       "Snack Section",
