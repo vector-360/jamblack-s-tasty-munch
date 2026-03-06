@@ -3,103 +3,96 @@ import { db } from "../firebase/firebase";
 import { collection, getDocs } from "firebase/firestore";
 
 export default function Menu() {
-  const [menu, setMenu] = useState({});
+  const [menu, setMenu] = useState([]);
 
   useEffect(() => {
     const fetchMenu = async () => {
-      const snapshot = await getDocs(collection(db, "menu"));
+      const querySnapshot = await getDocs(collection(db, "menu"));
 
-      const groupedMenu = {};
+      const items = querySnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
 
-      snapshot.forEach((doc) => {
-        const item = doc.data();
-
-        const { category, subcategory } = item;
-
-        if (!groupedMenu[category]) {
-          groupedMenu[category] = {};
-        }
-
-        if (!groupedMenu[category][subcategory]) {
-          groupedMenu[category][subcategory] = [];
-        }
-
-        groupedMenu[category][subcategory].push({
-          id: doc.id,
-          ...item,
-        });
-      });
-
-      setMenu(groupedMenu);
+      setMenu(items);
     };
 
     fetchMenu();
   }, []);
 
+  const categories = ["Jamblack Kitchen", "Imole Patisserie"];
+
   return (
-    <div className="bg-white min-h-screen px-6 py-16">
+    <div className="max-w-7xl mx-auto px-6 py-16">
 
-      <h1 className="text-4xl font-bold text-center text-gold mb-16">
-        Our Full Menu
-      </h1>
+      {categories.map((category) => {
 
-      {Object.keys(menu).map((category) => (
-        <div key={category} className="mb-20">
+        const categoryItems = menu.filter(
+          (item) => item.category === category
+        );
 
-          {/* CATEGORY TITLE */}
-          <h2 className="text-3xl font-bold text-black mb-10 border-b pb-2">
-            {category}
-          </h2>
+        const grouped = categoryItems.reduce((acc, item) => {
+          const key = item.subCategory || "Others";
 
-          {Object.keys(menu[category]).map((subcategory) => (
-            <div key={subcategory} className="mb-12">
+          if (!acc[key]) acc[key] = [];
+          acc[key].push(item);
 
-              {/* SUBCATEGORY TITLE */}
-              <h3 className="text-xl font-semibold text-gold mb-6">
-                {subcategory}
-              </h3>
+          return acc;
+        }, {});
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        return (
+          <div key={category} className="mb-16">
 
-                {menu[category][subcategory].map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-black rounded-xl overflow-hidden shadow-lg border border-gold/30"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-52 object-cover"
-                    />
+            <h1 className="text-3xl font-bold mb-10 border-b pb-4">
+              {category}
+            </h1>
 
-                    <div className="p-5">
-                      <h4 className="text-white text-lg font-semibold mb-2">
-                        {item.name}
-                      </h4>
+            {Object.keys(grouped).map((sub) => (
+              <div key={sub} className="mb-12">
 
-                      <p className="text-gold font-bold mb-4">
-                        ₦{item.price}
-                      </p>
+                <h2 className="text-xl font-semibold text-yellow-600 mb-6">
+                  {sub}
+                </h2>
 
-                      <a
-                        href="https://wa.me/+2347072313368"
-                        target="_blank"
-                        className="inline-block bg-gold text-black px-4 py-2 rounded-lg font-medium hover:bg-white"
-                      >
-                        Order Now
-                      </a>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                  {grouped[sub].map((dish) => (
+                    <div
+                      key={dish.id}
+                      className="bg-black text-white rounded-2xl overflow-hidden shadow-lg"
+                    >
+
+                      <img
+                        src={dish.imageUrl}
+                        alt={dish.name}
+                        className="w-full h-48 object-cover"
+                      />
+
+                      <div className="p-6">
+
+                        <h3 className="text-lg font-semibold">
+                          {dish.name}
+                        </h3>
+
+                        <p className="text-yellow-500 font-bold mt-2">
+                          ₦{dish.price}
+                        </p>
+
+                        <button className="mt-4 bg-yellow-500 text-black px-5 py-2 rounded-lg font-medium">
+                          Order Now
+                        </button>
+
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+
+                </div>
 
               </div>
-
-            </div>
-          ))}
-
-        </div>
-      ))}
-
+            ))}
+          </div>
+        );
+      })}
     </div>
   );
 }
