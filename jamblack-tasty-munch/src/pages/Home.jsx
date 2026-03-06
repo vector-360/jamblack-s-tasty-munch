@@ -52,7 +52,7 @@ export default function Home() {
           {/* Card 1 */}
           <div className="bg-black rounded-2xl overflow-hidden shadow-xl border border-gold/30 hover:scale-105 transition duration-300">
             <img
-              src="/jollof.jpg"
+              src="/jollof.jpeg"
               alt="Jollof Rice"
               className="w-full h-56 object-cover"
             />
@@ -69,7 +69,7 @@ export default function Home() {
           {/* Card 2 */}
           <div className="bg-black rounded-2xl overflow-hidden shadow-xl border border-gold/30 hover:scale-105 transition duration-300">
             <img
-              src="/smallchops.jpg"
+              src="/smallchops.jpeg"
               alt="Small Chops"
               className="w-full h-56 object-cover"
             />
@@ -86,7 +86,7 @@ export default function Home() {
           {/* Card 3 */}
           <div className="bg-black rounded-2xl overflow-hidden shadow-xl border border-gold/30 hover:scale-105 transition duration-300">
             <img
-              src="/icecream.jpg"
+              src="/icecream.jpeg"
               alt="Ice Cream"
               className="w-full h-56 object-cover"
             />
