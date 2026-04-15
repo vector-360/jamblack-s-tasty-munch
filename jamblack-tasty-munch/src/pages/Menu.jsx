@@ -78,9 +78,13 @@ export default function Menu() {
                           ₦{dish.price}
                         </p>
 
-                        <button className="mt-4 bg-yellow-500 text-black px-5 py-2 rounded-lg font-medium">
-                          Order Now
-                        </button>
+                        <a href={`https://wa.me/2347072313368?text=Hello, I want to order ${dish.name} (₦${dish.price})`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block mt-4 bg-yellow-500 text-black px-5 py-2 rounded-lg font-medium hover:bg-black hover:text-white transition"
+                          >
+                            Order Now
+                          </a>
 
                       </div>
                     </div>
