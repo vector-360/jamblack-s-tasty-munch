@@ -21,6 +21,7 @@ export default function AddDish() {
       "Swallow on Point",
       "Protein",
       "Drinks & Sides",
+      "Jamblack's Grills"
     ],
     "Imole Patisserie": [
       "Snack Section",
