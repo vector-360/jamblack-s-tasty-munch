@@ -7,6 +7,7 @@ import AddDish from "./admin/AddDish";
 import Dashboard from "./admin/Dashboard";
 import EditDish from "./admin/EditDish";
 import AdminAuth from "./admin/AdminAuth";
+import Cart from "./components/Cart";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/edit-dish/:id" element={<AdminAuth><EditDish /></AdminAuth>} />
       </Routes>
       <Footer />
+      <Cart />
     </Router>
   );
 }
