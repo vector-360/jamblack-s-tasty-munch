@@ -1,43 +1,71 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+const PASSWORD = "jamblack123";
+const SESSION_DURATION = 2 * 60 * 60 * 1000; // 2 Hours
 
 export default function AdminAuth({ children }) {
   const [password, setPassword] = useState("");
-  const [authenticated, setAuthenticated] = useState(
-    localStorage.getItem("jamblack_admin") === "true"
-  );
+  const [authenticated, setAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const isLoggedIn = localStorage.getItem("jamblack_admin");
+    const loginTime = localStorage.getItem("jamblack_login_time");
+
+    if (isLoggedIn === "true" && loginTime) {
+      const elapsed = Date.now() - Number(loginTime);
+
+      if (elapsed < SESSION_DURATION) {
+        setAuthenticated(true);
+      } else {
+        localStorage.removeItem("jamblack_admin");
+        localStorage.removeItem("jamblack_login_time");
+      }
+    }
+  }, []);
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    if (password === "jamblack123") {
+    if (password === PASSWORD) {
       localStorage.setItem("jamblack_admin", "true");
+      localStorage.setItem("jamblack_login_time", Date.now());
+
       setAuthenticated(true);
     } else {
-      alert("Incorrect password");
+      alert("Incorrect Password");
     }
   };
 
-  if (authenticated) return children;
+  if (authenticated) {
+    return children;
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black">
+    <div className="min-h-screen flex items-center justify-center bg-black px-6">
       <form
         onSubmit={handleLogin}
-        className="bg-white p-8 rounded-xl shadow-xl w-80"
+        className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md"
       >
-        <h2 className="text-xl font-bold mb-6 text-center">
+        <h1 className="text-3xl font-bold text-center mb-2">
           Admin Login
-        </h2>
+        </h1>
+
+        <p className="text-center text-gray-500 mb-6">
+          Jamblack's Tasty Munch
+        </p>
 
         <input
           type="password"
-          placeholder="Enter password"
+          placeholder="Enter Admin Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full border px-4 py-2 rounded-lg mb-4"
+          className="w-full border rounded-lg px-4 py-3 mb-6 focus:outline-none focus:ring-2 focus:ring-yellow-500"
         />
 
-        <button className="w-full bg-black text-white py-2 rounded-lg">
+        <button
+          type="submit"
+          className="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition"
+        >
           Login
         </button>
       </form>
