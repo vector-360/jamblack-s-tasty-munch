@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 const PASSWORD = "jamblack123";
-const SESSION_DURATION = 2 * 60 * 60 * 1000; // 2 Hours
+const SESSION_DURATION = 10 * 60 * 1000; // 10 Minutes
 
 export default function AdminAuth({ children }) {
   const [password, setPassword] = useState("");
